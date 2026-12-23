@@ -121,6 +121,35 @@ final class Plugin {
 			return $cart_item_data;
 		}
 
+		/**
+		 * When an existing renewal order is paid, WooCommerce Subscriptions
+		 * passes on the meta of the order item. The period of the order item
+		 * must be kept, the next payment date of the subscription may already
+		 * have been moved forward. This happens for example if a completed
+		 * payment is charged back afterwards.
+		 *
+		 * For an early renewal the cart is based on the subscription and not on
+		 * an existing renewal order, so then the next period applies.
+		 *
+		 * @link https://github.com/pronamic/pronamic.shop/issues/71
+		 */
+		$order_item_meta = $subscription_renewal_data['custom_line_item_meta'] ?? null;
+
+		if (
+			! \array_key_exists( 'subscription_renewal_early', $subscription_renewal_data )
+				&&
+			\is_array( $order_item_meta )
+				&&
+			\array_key_exists( '_pronamic_start_date', $order_item_meta )
+				&&
+			\array_key_exists( '_pronamic_end_date', $order_item_meta )
+		) {
+			$cart_item_data['_pronamic_start_date'] = $order_item_meta['_pronamic_start_date'];
+			$cart_item_data['_pronamic_end_date']   = $order_item_meta['_pronamic_end_date'];
+
+			return $cart_item_data;
+		}
+
 		$subscription = \wcs_get_subscription( $subscription_renewal_data['subscription_id'] );
 
 		if ( false === $subscription ) {
