@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Keep the period of an existing renewal order when a customer pays it again, for example after a chargeback, instead of using the next period. ([pronamic/pronamic.shop#71](https://github.com/pronamic/pronamic.shop/issues/71))
+
 ## [2.0.0] - 2026-11-03
 
 This is a major release: the plugin now requires PHP 8.3 and WordPress 6.8 or higher, and the PHP classes were restructured.
