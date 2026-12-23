@@ -5,11 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.0.1] - 2026-12-23
 
 ### Fixed
 
 - Keep the period of an existing renewal order when a customer pays it again, for example after a chargeback, instead of using the next period. ([pronamic/pronamic.shop#71](https://github.com/pronamic/pronamic.shop/issues/71))
+
+### Composer
+
+- No changes to runtime package dependencies.
+
+Full set of changes: [`2.0.0...2.0.1`](https://github.com/pronamic/pronamic-woocommerce-subscriptions-period/compare/v2.0.0...v2.0.1)
+
+[2.0.1]: https://github.com/pronamic/pronamic-woocommerce-subscriptions-period/releases/tag/v2.0.1
 
 ## [2.0.0] - 2026-11-03
 
